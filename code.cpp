@@ -9,23 +9,27 @@ int main() {
     int n;
     cout << "Enter number of processes: ";
     cin >> n;
+
+    if(n <= 0) {
+        cout << "Status: UNSUCCESSFUL";
+        return 0;
+    }
     Process p[n];
     for(int i = 0; i < n; i++) {
         cout << "\nProcess " << i+1 << ":\n";
         p[i].pid = i+1;
-
         cout << "Arrival Time: ";
         cin >> p[i].at;
-
         cout << "Burst Time: ";
         cin >> p[i].bt;
-
         cout << "Priority: ";
         cin >> p[i].priority;
-
+        if(p[i].at < 0 || p[i].bt <= 0) {
+            cout << "Status: UNSUCCESSFUL";
+            return 0;
+        }
         p[i].completed = false;
     }
-
     int completed = 0, time = 0;
     while(completed < n) {
         int idx = -1;
@@ -37,7 +41,7 @@ int main() {
                     idx = i;
                 }
                 else if(p[i].priority == highestPriority) {
-                    if(p[i].at < p[idx].at)
+                    if(idx == -1 || p[i].at < p[idx].at)
                         idx = i;
                 }
             }
@@ -50,7 +54,7 @@ int main() {
             p[idx].completed = true;
             completed++;
         } else {
-            time++; 
+            time++;
         }
     }
     cout << "\nPID AT BT PR CT TAT WT\n";
@@ -63,5 +67,8 @@ int main() {
              << p[i].tat << " "
              << p[i].wt << endl;
     }
+
+    cout << "Status: SUCCESS";
+
     return 0;
 }
