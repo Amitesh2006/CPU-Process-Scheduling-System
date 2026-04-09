@@ -50,7 +50,7 @@ int main() {
             p[idx].completed = true;
             completed++;
         } else {
-            time++; // CPU idle
+            time++; 
         }
     }
     cout << "\nPID AT BT PR CT TAT WT\n";
