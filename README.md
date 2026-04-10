@@ -37,6 +37,7 @@ Application of queue data structure
 Calculation of scheduling parameters
 🛠️ Technologies Used
 C++
-👨‍💻 Author
 
+
+👨‍💻Author
 Amitesh
