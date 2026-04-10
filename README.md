@@ -39,5 +39,5 @@ Calculation of scheduling parameters
 C++
 
 
-👨‍💻Author
-Amitesh
+👨‍💻Author-
+(Amitesh)
